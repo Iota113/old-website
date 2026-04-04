@@ -1,0 +1,28 @@
+:root {
+    /* Base Colors */
+    --bg-main: #f0f4f8;       /* Very Pale Ice Blue */
+    --bg-accent: #d9e2ec;     /* Overcast Sky */
+    --text-main: #102a43;     /* Deep Midnight Blue */
+    --text-inverse: #f0f4f8;  
+
+    /* The 'Soul' Colors */
+    --accent: #486581;        /* Steel Blue */
+    --accent-bright: #627d98; /* Periwinkle */
+    --accent-muted: rgba(16, 42, 67, 0.05);
+
+    /* Typography */
+    --font-sans: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    background-color: var(--bg-main); /* Use the defined variable */
+    color: var(--text-main);          /* Use the defined variable */
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    transition: background-color 0.1s ease; 
+}

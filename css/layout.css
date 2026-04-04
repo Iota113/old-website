@@ -1,0 +1,100 @@
+/* --- 1. GLOBAL LAYOUT --- */
+#wrapper {
+    width: 100%;
+}
+
+#main section {
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    padding: 10vh 0;
+    width: 100%; /* If you feel you must keep it */
+}
+
+.inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+/* --- 2. HEADER & NAVIGATION --- */
+#header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    background-color: var(--white);
+    border-bottom: 2px solid var(--black);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo a {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.5rem;
+    text-decoration: none;
+    color: var(--black);
+    letter-spacing: -1px;
+}
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--black);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    transition: color 0.2s ease;
+}
+
+/* --- 3. FOOTER --- */
+#footer {
+    padding: 4rem 5%;
+    background-color: var(--white);
+    border-top: 1px solid #eee;
+}
+
+#footer .inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0; /* Override internal padding for footer */
+}
+
+.icons {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.icons a {
+    text-decoration: none;
+    color: var(--black);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.vertical-stamp {
+    position: fixed;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    font-family: var(--font-sans); /* Match your base font */
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4em;
+    opacity: 0.8; /* Increased for better visibility */
+    color: var(--text-main);
+    z-index: 2000; /* Ensure it stays above everything */
+    pointer-events: none;
+}

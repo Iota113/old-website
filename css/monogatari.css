@@ -1,0 +1,156 @@
+/* --- 1. HERO / GOOFY EYES --- */
+
+/* The outer container uses grid to center everything */
+.eye-hero {
+    display: grid;
+    /* Create two rows: one for eyes, one for text */
+    grid-template-rows: 1fr auto; 
+    align-items: center;
+    justify-content: center;
+    background-color: var(--ono-turquoise);
+    position: relative;
+    padding-bottom: 2rem; /* Add some breathing room at the bottom */
+}
+
+#banner.eye-hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh; /* Controlled height so it doesn't overlap #intro */
+    background-color: var(--ono-turquoise);
+    overflow: hidden;
+    position: relative;
+}
+
+.yotsugi-eye-cut {
+    width: 60vw; 
+    max-width: 1000px;
+    height: auto;
+    position: relative;
+    z-index: 1;
+
+    /* Important for "weird" look: stark, geometric mask */
+    mask-image: radial-gradient(black 40%, transparent 80%);
+    -webkit-mask-image: radial-gradient(black 40%, transparent 80%);
+
+    /* Prevents the blue highlight/selection box */
+    user-select: none;
+    -webkit-user-select: none;
+    
+    /* Prevents the "ghost" image from being dragged */
+    pointer-events: none;
+    
+    /* Prevents the right-click "Save Image As" (for most users) */
+    -webkit-user-drag: none;
+}
+
+
+.yotsugi-eye-cut img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Frame the text relative to the eyes */
+.header-content {
+    /* Remove grid-area: content; */
+    z-index: 2;
+    text-align: center;
+    position: relative;
+    bottom: 0; /* Remove the -15vh offset */
+    margin-top: -5vh; /* Slight overlap if you still want that look */
+}
+
+.sub-header {
+    background-color: var(--ono-green); /* Lime Green contrast */
+    color: var(--ono-black);
+    padding: 5px 15px;
+    font-size: 1.1rem; /* Bolder sub-header now */
+    font-weight: 800;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+
+/* --- 2. NAVIGATION --- */
+.main-nav a:hover, 
+.main-nav a.active {
+    color: var(--accent);
+}
+
+.main-nav li {
+    position: relative;
+}
+
+.main-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--accent);
+    transition: width 0.2s ease;
+}
+
+.main-nav a:hover::after {
+    width: 100%;
+}
+
+.nav-button {
+    border: 2px solid var(--text-main);
+    padding: 8px 20px;
+    transition: all 0.2s steps(4);
+}
+
+.nav-button:hover {
+    background-color: var(--text-main);
+    color: var(--bg-main) !important;
+}
+
+/* --- 3. MAIN CONTENT STYLING --- */
+
+#main .inner {
+    padding: 4rem 5%;
+    border-left: 4px solid var(--accent); /* Vertical accent line */
+    background-color: var(--white);
+    margin-top: 2rem;
+    margin-bottom: 4rem;
+    box-shadow: 10px 10px 0px var(--accent-muted); /* Blocky shadow */
+}
+
+#main h2 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    border-bottom: 8px solid var(--accent-bright);
+    line-height: 0.8;
+}
+
+#main p {
+    font-size: 1.1rem;
+    max-width: 700px;
+    color: var(--text-main);
+    line-height: 1.8;
+}
+
+/* Style for the 'Archive' bold text to pop */
+#main strong {
+    color: var(--accent);
+    background: var(--accent-muted);
+    padding: 0 4px;
+}
+
+/* Subtle entrance animation */
+#main .inner {
+    animation: slideUp 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
