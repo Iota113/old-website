@@ -10,7 +10,6 @@
     --accent-bright: #627d98; /* Periwinkle */
     --accent-muted: rgba(16, 42, 67, 0.05);
 
-    /* Typography */
     --font-sans: 'Inter', sans-serif;
 }
 
@@ -19,6 +18,7 @@
     padding: 0;
     box-sizing: border-box;
 }
+
 body {
     background-color: var(--bg-main); /* Use the defined variable */
     color: var(--text-main);          /* Use the defined variable */

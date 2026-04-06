@@ -1,0 +1,64 @@
+/* 1. SKILLS SECTION */
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 5rem;
+    width: 100%;
+    padding-left: 1rem; 
+    margin-top: 2rem;
+    justify-content: flex-start;
+}
+
+@media (max-width: 1024px) {
+    .skills-grid {
+        grid-template-columns: 1fr; 
+        padding-left: 1rem;
+    }
+}
+
+.skill-category {
+    width: 100%;
+    max-width: 400px; 
+    text-align: left;
+}
+
+.skill-category h3 {
+    font-size: 1rem; 
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #6b6767; 
+    border-bottom: 1px solid #eee; 
+    padding-bottom: 1.5rem;
+    display: block;
+}
+
+.icons-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 2.5rem;
+    justify-content: flex-start; /* Keep icons left-aligned */
+}
+
+.icons-row i {
+    /* This is the key: it tells the browser to animate changes over 0.3 seconds */
+    transition: transform 0.3s ease, color 0.3s ease;
+    display: inline-block; /* Ensures transform works correctly on all browsers */
+}
+
+.icons-row i:hover {
+    transform: translateY(-8px); /* Increased slightly for better visual pop */
+}
+
+.icons-row img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    transition: transform 0.3s ease, filter 0.3s ease; 
+    display: inline-block;
+}
+
+.icons-row img:hover {
+    transform: translateY(-8px);
+    filter: drop-shadow(0 4px 8px var(--accent-muted));
+}

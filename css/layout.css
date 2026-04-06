@@ -7,14 +7,75 @@
     min-height: 50vh;
     display: flex;
     align-items: center;
-    padding: 10vh 0;
-    width: 100%; /* If you feel you must keep it */
+    width: 100%;
 }
 
 .inner {
-    max-width: 900px;
+    max-width: 1000px;
     margin: 0 auto;
-    padding: 0 5%;
+}
+
+#main {
+    user-select: none;
+    -webkit-user-select: none; /* For Safari */
+}
+
+#main .inner {
+    padding: 4rem 5%;
+    border-left: 4px solid var(--accent); /* Vertical accent line */
+    background-color: var(--white);
+    margin-top: 2rem;
+    box-shadow: 10px 10px 0px var(--accent-muted); /* Blocky shadow */
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+#main h2 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    letter-spacing: -1px;
+    display: inline-block;
+    border-bottom: 8px solid var(--accent-bright);
+    line-height: 0.8;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+@media (max-width: 1024px) {
+    #main .inner {
+        box-shadow: 6px 6px 0px var(--accent-muted);
+        margin-left: 1rem;
+        margin-right: 1rem;
+        width: auto; 
+    }
+
+    #main h2 {
+        font-size: 1.8rem;
+    }
+}
+
+#main p {
+    font-size: 1.1rem;
+    max-width: 700px;
+    color: var(--text-main);
+    line-height: 1.8;
+}
+
+/* Style for the 'Archive' bold text to pop */
+#main strong {
+    color: var(--accent);
+    background: var(--accent-muted);
+    padding: 0 4px;
+}
+
+/* Subtle entrance animation */
+#main .inner {
+    animation: slideUp 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 /* --- 2. HEADER & NAVIGATION --- */
@@ -32,7 +93,7 @@
 
 .logo a {
     font-family: var(--font-display);
-    font-weight: 900;
+    font-weight: 600;
     font-size: 1.5rem;
     text-decoration: none;
     color: var(--black);
@@ -53,6 +114,105 @@
     font-size: 0.85rem;
     letter-spacing: 0.1em;
     transition: color 0.2s ease;
+}
+
+.main-nav a:hover, 
+.main-nav a.active {
+    color: var(--accent);
+}
+
+.main-nav li {
+    position: relative;
+}
+
+.main-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--accent);
+    transition: width 0.2s ease;
+}
+
+.main-nav a:hover::after {
+    width: 100%;
+}
+
+.nav-button {
+    border: 2px solid var(--text-main);
+    padding: 8px 20px;
+    transition: all 0.2s steps(4);
+}
+
+.nav-button:hover {
+    background-color: var(--text-main);
+    color: var(--bg-main) !important;
+}
+
+/* --- RESPONSIVE NAV --- */
+
+/* Hide toggle button by default on desktop */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 3000;
+}
+
+.menu-toggle .bar {
+    width: 30px;
+    height: 3px;
+    background-color: var(--text-main);
+    transition: 0.3s;
+}
+
+@media (max-width: 1024px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .main-nav {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        right: auto;
+        width: 70%;
+        height: 100vh;
+        background-color: var(--bg-main);
+        border-right: 4px solid var(--accent); 
+        border-left: none;
+        box-shadow: 10px 0 30px rgba(0,0,0,0.1);
+        transition: 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+        z-index: 2500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* When the nav is open */
+    .main-nav.nav-open {
+        left: 0;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        gap: 3rem;
+        text-align: center;
+    }
+
+    .main-nav a {
+        font-size: 1.2rem;
+    }
+
+    /* Animate Hamburger to X */
+    .menu-toggle.active .bar:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+    .menu-toggle.active .bar:nth-child(2) { opacity: 0; }
+    .menu-toggle.active .bar:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
 }
 
 /* --- 3. FOOTER --- */
@@ -80,21 +240,4 @@
     color: var(--black);
     font-size: 0.9rem;
     font-weight: 600;
-}
-
-.vertical-stamp {
-    position: fixed;
-    right: 2rem;
-    top: 50%;
-    transform: translateY(-50%);
-    writing-mode: vertical-rl;
-    font-family: var(--font-sans); /* Match your base font */
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.4em;
-    opacity: 0.8; /* Increased for better visibility */
-    color: var(--text-main);
-    z-index: 2000; /* Ensure it stays above everything */
-    pointer-events: none;
 }

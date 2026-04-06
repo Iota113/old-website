@@ -5,6 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
     <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 </head>
 <body>
 
@@ -12,33 +13,35 @@
         <div class="logo">
             <a href="index.html">Iota's World</a>
         </div>
+        
+        <button class="menu-toggle" aria-label="Open Menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+
         <nav class="main-nav">
             <ul>
                 <li><a href="index.html" class="active">01. HOME</a></li>
                 <li><a href="projects.html">02. PROJECTS</a></li>
                 <li><a href="archive.html">03. ARCHIVE</a></li>
                 <li><a href="travel.html">04. TRAVEL</a></li>
-                <li><a href="mailto:henry.tse@u.nus.edu" class="nav-button">CONTACT</a></li>
             </ul>
         </nav>
     </header>
 
     <div id="wrapper">
 
-        <div class="vertical-stamp">
-            Iota113 | CS & Math @ NUS
-        </div>
-
         <section id="banner" class="eye-hero">
             <div class="yotsugi-eye-cut">
-                <img src="images/ononoki_eyes.png" alt="Yotsugi Ononoki Eyes Close-Up">
+                <img src="images/yotsugi.webp" alt="Yotsugi Ononoki Eyes Close-Up">
             </div>
         </section>
         
         <main id="main">
             <div class="inner">
                 <header class="major">
-                    <h2>Introduction</h2>
+                    <h2>僕はキメ顔でそう言った</h2>
                 </header>
                 <p>
                     Hi, my name is Henry. I am a year 2 Computer Science and Math student at National University of Singapore. My academic interests lie in pure math and its applications to CS areas like Algorithms and AI/ML.
@@ -47,25 +50,50 @@
                     <br /><br />
                     Nothing is out of the realm of possibility here, really. I hope you have some fun seeing my attempt at being creative.
                 </p>
-            </div>
+
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>Coding</h3>
+                        <div class="icons-row">
+                            <img src="images/icons/java.webp" alt="Java">
+                            <img src="images/icons/python.webp" alt="Python">
+                            <img src="images/icons/javascript.svg" alt="JavaScript">
+                            <img src="images/icons/html5.webp" alt="HTML5">
+                            <img src="images/icons/css.webp" alt="CSS">
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3>Others</h3>
+                        <div class="icons-row">
+                            <img src="images/icons/git.png" alt="Git">
+                            <img src="images/icons/supabase.webp" alt="Supabase">
+                            <img src="images/icons/react_native.webp" alt="React Native">
+                            <img src="images/icons/numpy.svg" alt="Numpy">
+                        </div>
+                    </div>
+
+                </div>
+        </div>
         </main>
 
+
+
     </div>
 
-        <footer id="footer">
-            <div class="inner">
-                <ul class="icons">
-                    <li><a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/henrytse113?igsh=MXVxeWMwZHJmNzk3Mw==">Instagram</a></li>
-                    <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/Iota113">GitHub</a></li>
-                    <li><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">LinkedIn</a></li>
-                </ul>
-                <div class="copyright">
-                    <p>&copy; 2026 Iota113.</p>
-                </div>
+
+    <footer id="footer">
+        <div class="inner">
+            <ul class="icons">
+                <li><a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/henrytse113?igsh=MXVxeWMwZHJmNzk3Mw==">Instagram</a></li>
+                <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/Iota113">GitHub</a></li>
+                <li><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/henry-tse-9027aa147/">LinkedIn</a></li>
+            </ul>
+            <div class="copyright">
+                <p>&copy; 2026 Iota113</p>
             </div>
-        </footer>
-
-    </div>
+        </div>
+    </footer>
 
     <script type="module" src="js/app.js"></script>
 
