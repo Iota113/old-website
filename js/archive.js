@@ -1,187 +1,230 @@
 /**
- * archive.js — Archive page module
- * ─────────────────────────────────────────────────────────────────
- * Responsibilities:
- *   1. Build the year-index sidebar links from DOM sections.
- *   2. Filter cards by media type (game / anime / show / film / book).
- *   3. Highlight the active year in the sidebar as the user scrolls.
- *   4. Update the visible item count after each filter change.
- *
- * Intentionally written as a self-contained IIFE so it can be
- * appended to (or imported alongside) the existing app.js without
- * any name collisions.
- *
- * HOW TO ADD A NEW MEDIA ITEM:
- *   In archive.html, drop a new <article class="media-card"
- *   data-type="<type>"> inside the correct .year-section. That's it.
- * ─────────────────────────────────────────────────────────────────
+ * archive.js — Supabase Integrated Archive Module
  */
 
-(function ArchiveModule() {
+(async function ArchiveModule() {
     "use strict";
 
-    // ── DOM references ──────────────────────────────────────────
+    // ── SUPABASE CONFIGURATION ──────────────────────────────────
+    const SUPABASE_URL = 'https://afkwopzcweiyxirzwzvj.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFma3dvcHpjd2VpeXhpcnp3enZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcwMTczMDcsImV4cCI6MjA5MjU5MzMwN30.CoEM7NTCer_HLkKBKXqM8bGs7yLkOkhmyExazu29L1w';
+    const BUCKET_URL = `${SUPABASE_URL}/storage/v1/object/public/archive-images/`;
+
+    // Initialize client
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // ── DOM REFERENCES ──────────────────────────────────────────
     const yearNavList      = document.getElementById("year-nav-list");
     const filterButtons    = document.querySelectorAll(".filter-btn");
-    const yearSections     = document.querySelectorAll(".year-section");
-    const allCards         = document.querySelectorAll(".media-card");
+    const mainContainer    = document.getElementById("archive-main");
     const countNumber      = document.getElementById("count-number");
     const emptyState       = document.getElementById("archive-empty");
 
-    // Bail out cleanly if this script is loaded on a non-archive page.
     if (!yearNavList) return;
 
+    const filterContainer = document.getElementById("dynamic-filter-container");
 
-    // ── 1. BUILD YEAR SIDEBAR LINKS ─────────────────────────────
-    // Reads each .year-section's data-year attribute and injects
-    // anchor links into #year-nav-list — no hardcoding required.
+    // ── 1. FETCH & RENDER DATA ──────────────────────────────────
+    async function fetchAndRenderData() {
+        const { data, error } = await supabase
+            .from('archive_media')
+            .select('*')
+            .order('year', { ascending: false })
+            .order('created_at', { ascending: false });
 
-    function buildYearNav() {
+        if (error) {
+            console.error("Error fetching archive data:", error);
+            return;
+        }
+
+        // --- NEW: Extract unique types and build filter buttons ---
+        const uniqueTypes = [...new Set(data.map(item => item.type.toLowerCase()))].sort();
+        
+        const filterFragment = document.createDocumentFragment();
+        
+        // Always add the "All" button first
+        const allBtn = document.createElement('button');
+        allBtn.className = 'filter-btn active';
+        allBtn.dataset.filter = 'all';
+        allBtn.textContent = 'All';
+        filterFragment.appendChild(allBtn);
+
+        // Generate buttons for types present in the database
+        uniqueTypes.forEach(type => {
+            const btn = document.createElement('button');
+            btn.className = 'filter-btn';
+            btn.dataset.filter = type;
+            // Capitalize the first letter for display
+            btn.textContent = type.charAt(0).toUpperCase() + type.slice(1);
+            filterFragment.appendChild(btn);
+        });
+
+        filterContainer.appendChild(filterFragment);
+        // ----------------------------------------------------------
+
+        // Group data by year
+        const groupedData = data.reduce((acc, item) => {
+            if (!acc[item.year]) acc[item.year] = [];
+            acc[item.year].push(item);
+            return acc;
+        }, {});
+
+        // Build DOM structure for the gallery
         const fragment = document.createDocumentFragment();
+        const years = Object.keys(groupedData).sort((a, b) => b - a);
 
+        years.forEach(year => {
+            const displayYear = year === "0" ? "Legacy" : year;
+
+            const section = document.createElement('section');
+            section.className = 'year-section reveal';
+            section.id = `year-${year}`;
+            section.dataset.year = year;
+
+            section.innerHTML = `
+                <div class="year-header">
+                    <h2 class="year-label">${displayYear}</h2>
+                    <div class="year-line" aria-hidden="true"></div>
+                </div>
+                <div class="media-grid"></div>
+            `;
+
+            const grid = section.querySelector('.media-grid');
+
+            // Populate Cards
+            groupedData[year].forEach(item => {
+                const imgUrl = `${BUCKET_URL}${item.image_filename}`;
+                // Normalize type to lowercase for the data attribute to match the filter
+                const normalizedType = item.type.toLowerCase();
+                
+                const cardHTML = `
+                    <article class="media-card" data-type="${normalizedType}">
+                        <div class="card-image-wrap">
+                            <img src="${imgUrl}" alt="${item.title}" loading="lazy" width="300" height="400" />
+                            <div class="card-overlay">
+                                <span class="card-title">${item.title}</span>
+                                <span class="card-meta">${item.type} · ${item.displayYear}</span>
+                            </div>
+                        </div>
+                        <span class="card-type-badge">${item.type}</span>
+                    </article>
+                `;
+                grid.insertAdjacentHTML('beforeend', cardHTML);
+            });
+
+            fragment.appendChild(section);
+        });
+
+        mainContainer.insertBefore(fragment, emptyState);
+
+        // Re-initialize logic now that buttons and cards exist
+        initDynamicLogic();
+    }
+
+    // ── 2. INITIALIZE DYNAMIC LOGIC ─────────────────────────────
+    function initDynamicLogic() {
+        const yearSections = document.querySelectorAll(".year-section");
+        const allCards = document.querySelectorAll(".media-card");
+        // Re-query the filter buttons now that they exist in the DOM
+        const dynamicFilterButtons = document.querySelectorAll(".filter-btn");
+
+        // Build Sidebar Links
+        const navFragment = document.createDocumentFragment();
         yearSections.forEach((section) => {
             const year = section.dataset.year;
-            if (!year) return;
-
+            const displayYear = year === "0" ? "Legacy" : year;
             const li = document.createElement("li");
             const a  = document.createElement("a");
 
-            a.href        = `#year-${year}`;
-            a.textContent = year;
+            a.href = `#year-${year}`;
+            a.textContent = displayYear;
             a.dataset.year = year;
 
-            // Smooth scroll to section
             a.addEventListener("click", (e) => {
                 e.preventDefault();
                 section.scrollIntoView({ behavior: "smooth", block: "start" });
             });
 
             li.appendChild(a);
-            fragment.appendChild(li);
+            navFragment.appendChild(li);
         });
+        yearNavList.appendChild(navFragment);
 
-        yearNavList.appendChild(fragment);
-    }
-
-
-    // ── 2. ACTIVE-YEAR HIGHLIGHTING (IntersectionObserver) ──────
-    // Marks the sidebar year link that corresponds to the section
-    // currently in view. Threshold 0.25 = section is 25% visible.
-
-    function initYearObserver() {
+        // Observer for Sidebar Highlighting
         const yearLinks = yearNavList.querySelectorAll("a[data-year]");
-
         const observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
                     if (!entry.isIntersecting) return;
-
                     const activeYear = entry.target.dataset.year;
-
                     yearLinks.forEach((link) => {
-                        link.classList.toggle(
-                            "year-active",
-                            link.dataset.year === activeYear
-                        );
+                        link.classList.toggle("year-active", link.dataset.year === activeYear);
                     });
                 });
             },
             { threshold: 0.25 }
         );
-
         yearSections.forEach((section) => observer.observe(section));
-    }
 
+        // Filter Logic
+        function applyFilter(filter) {
+            let visibleCount = 0;
 
-    // ── 3. FILTER LOGIC ─────────────────────────────────────────
-    // Shows/hides .media-card elements based on data-type.
-    // Also hides entire .year-section wrappers if all their cards
-    // are hidden (keeps headings from floating alone).
+            allCards.forEach((card) => {
+                const matches = filter === "all" || card.dataset.type === filter;
+                if (matches) {
+                    card.removeAttribute("hidden");
+                    card.classList.remove("card-visible");
+                    void card.offsetWidth; // Force reflow
+                    card.classList.add("card-visible");
+                    visibleCount++;
+                } else {
+                    card.setAttribute("hidden", "");
+                    card.classList.remove("card-visible");
+                }
+            });
 
-    let activeFilter = "all";
+            // yearSections.forEach((section) => {
+            //     const hasVisible = section.querySelector(".media-card:not([hidden])");
+            //     section.style.display = hasVisible ? "" : "none";
+            // });
 
-    /**
-     * Apply the current filter to all cards and sections.
-     * Triggers a CSS animation on cards that become visible.
-     */
-    function applyFilter(filter) {
-        activeFilter = filter;
-        let visibleCount = 0;
+            yearSections.forEach((section) => {
+                const hasVisible = section.querySelector(".media-card:not([hidden])");
+                section.style.display = hasVisible ? "" : "none";
+                
+                // Find the corresponding sidebar link and hide/show it
+                const sidebarLink = yearNavList.querySelector(`a[data-year="${section.dataset.year}"]`);
+                if (sidebarLink) {
+                    sidebarLink.parentElement.style.display = hasVisible ? "" : "none";
+                }
+            });
 
-        allCards.forEach((card) => {
-            const matches = filter === "all" || card.dataset.type === filter;
+// Force scroll to top when filter changes to avoid being stranded
+window.scrollTo({ top: 0, behavior: 'smooth' });
 
-            if (matches) {
-                card.removeAttribute("hidden");
-                // Re-trigger entrance animation
-                card.classList.remove("card-visible");
-                // Force reflow so the animation replays
-                void card.offsetWidth;
-                card.classList.add("card-visible");
-                visibleCount++;
-            } else {
-                card.setAttribute("hidden", "");
-                card.classList.remove("card-visible");
-            }
-        });
-
-        // Hide year sections that have no visible cards
-        yearSections.forEach((section) => {
-            const hasVisible = section.querySelector(
-                ".media-card:not([hidden])"
-            );
-            section.style.display = hasVisible ? "" : "none";
-        });
-
-        // Update count
-        updateCount(visibleCount);
-
-        // Show/hide empty state
-        if (emptyState) {
-            emptyState.hidden = visibleCount > 0;
+            if (countNumber) countNumber.textContent = visibleCount;
+            if (emptyState) emptyState.hidden = visibleCount > 0;
         }
-    }
 
-    /**
-     * Wire up filter button click events.
-     */
-    function initFilters() {
-        filterButtons.forEach((btn) => {
+        // Attach Filter Listeners to the newly generated buttons
+        dynamicFilterButtons.forEach((btn) => {
             btn.addEventListener("click", () => {
-                // Update active button styling
-                filterButtons.forEach((b) => b.classList.remove("active"));
+                dynamicFilterButtons.forEach((b) => b.classList.remove("active"));
                 btn.classList.add("active");
-
                 applyFilter(btn.dataset.filter);
             });
         });
-    }
 
-
-    // ── 4. ITEM COUNT ────────────────────────────────────────────
-
-    function updateCount(n) {
-        if (!countNumber) return;
-        countNumber.textContent = n;
-    }
-
-
-    // ── 5. INIT ──────────────────────────────────────────────────
-
-    function init() {
-        buildYearNav();
-        initYearObserver();
-        initFilters();
-
-        // Set initial count to total visible cards
+        // Initial Filter Pass
         applyFilter("all");
     }
 
-    // Run after DOM is ready (script is deferred / at bottom of body)
+    // ── 3. EXECUTE ──────────────────────────────────────────────
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", init);
+        document.addEventListener("DOMContentLoaded", fetchAndRenderData);
     } else {
-        init();
+        fetchAndRenderData();
     }
 
 })();

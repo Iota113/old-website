@@ -1,22 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
+    <title>Archive — Iota113</title>
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Archive — Your Name</title>
-
-    <!-- Fonts: matching the editorial sharpness of the existing design -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
-
-    <!-- Global styles (assumed already linked in a real deployment) -->
-    <!-- <link rel="stylesheet" href="assets/css/global.css" /> -->
-    <!-- <link rel="stylesheet" href="assets/css/layout.css" /> -->
-
-    <!-- Archive-specific styles -->
     <link rel="stylesheet" href="css/main.css" />
     <link rel="stylesheet" href="css/archive.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
@@ -34,8 +25,8 @@
         <nav class="main-nav">
             <ul>
                 <li><a href="index.html" class="active">01. HOME</a></li>
-                <li><a href="projects.html">02. PROJECTS</a></li>
-                <li><a href="archive.html">03. ARCHIVE</a></li>
+                <li><a href="archive.html">02. ARCHIVE</a></li>
+                <li><a href="projects.html">03. PROJECTS</a></li>
                 <li><a href="travel.html">04. TRAVEL</a></li>
             </ul>
         </nav>
@@ -45,7 +36,7 @@
         <div class="hero-inner">
             <span class="hero-eyebrow">MEDIA LOG</span>
             <h1>Archive<span class="accent-dot">.</span></h1>
-            <p class="hero-sub">Games, shows &amp; films — a running log of what I've consumed.</p>
+            <p class="hero-sub">Games, anime &amp; shows — a list of what I've consumed.</p>
         </div>
         <div class="hero-grid-lines" aria-hidden="true">
             <span></span><span></span><span></span><span></span>
@@ -69,14 +60,8 @@
             <!-- Category filter buttons -->
             <div id="category-filters">
                 <p class="sidebar-label">TYPE</p>
-                <div class="filter-group" role="group" aria-label="Filter by media type">
-                    <button class="filter-btn active" data-filter="all">All</button>
-                    <button class="filter-btn" data-filter="game">Games</button>
-                    <button class="filter-btn" data-filter="anime">Anime</button>
-                    <button class="filter-btn" data-filter="show">Shows</button>
-                    <button class="filter-btn" data-filter="film">Films</button>
-                    <button class="filter-btn" data-filter="book">Books</button>
-                </div>
+                <div id="dynamic-filter-container" class="filter-group" role="group" aria-label="Filter by media type">
+                    </div>
             </div>
 
             <!-- Item count display -->
@@ -88,221 +73,40 @@
         </aside>
 
         <!-- ── MAIN GALLERY ─────────────────────────────────────────── -->
-        <main id="archive-main" role="main">
-
-            <!-- ── 2025 ── -->
-            <section class="year-section reveal" id="year-2025" data-year="2025">
-                <div class="year-header">
-                    <h2 class="year-label">2025</h2>
-                    <div class="year-line" aria-hidden="true"></div>
-                </div>
-                <div class="media-grid">
-
-                    <article class="media-card" data-type="game">
-                        <div class="card-image-wrap">
-                            <img
-                                src="https://placehold.co/300x400/102a43/f0f4f8?text=Game+Cover"
-                                alt="Game Title"
-                                loading="lazy"
-                                width="300" height="400"
-                            />
-                            <div class="card-overlay">
-                                <span class="card-title">Game Title</span>
-                                <span class="card-meta">Game · 2025</span>
-                            </div>
-                        </div>
-                        <span class="card-type-badge">Game</span>
-                    </article>
-
-                    <article class="media-card" data-type="anime">
-                        <div class="card-image-wrap">
-                            <img
-                                src="https://placehold.co/300x400/486581/f0f4f8?text=Anime+Cover"
-                                alt="Anime Title"
-                                loading="lazy"
-                                width="300" height="400"
-                            />
-                            <div class="card-overlay">
-                                <span class="card-title">Anime Title</span>
-                                <span class="card-meta">Anime · 2025</span>
-                            </div>
-                        </div>
-                        <span class="card-type-badge">Anime</span>
-                    </article>
-
-                    <article class="media-card" data-type="film">
-                        <div class="card-image-wrap">
-                            <img
-                                src="https://placehold.co/300x400/627d98/f0f4f8?text=Film+Cover"
-                                alt="Film Title"
-                                loading="lazy"
-                                width="300" height="400"
-                            />
-                            <div class="card-overlay">
-                                <span class="card-title">Film Title</span>
-                                <span class="card-meta">Film · 2025</span>
-                            </div>
-                        </div>
-                        <span class="card-type-badge">Film</span>
-                    </article>
-
-                    <article class="media-card" data-type="show">
-                        <div class="card-image-wrap">
-                            <img
-                                src="https://placehold.co/300x400/102a43/f0f4f8?text=Show+Cover"
-                                alt="Show Title"
-                                loading="lazy"
-                                width="300" height="400"
-                            />
-                            <div class="card-overlay">
-                                <span class="card-title">Show Title</span>
-                                <span class="card-meta">Show · 2025</span>
-                            </div>
-                        </div>
-                        <span class="card-type-badge">Show</span>
-                    </article>
-
-                </div>
-            </section>
-
-            <!-- ── 2024 ── -->
-            <section class="year-section reveal" id="year-2024" data-year="2024">
-                <div class="year-header">
-                    <h2 class="year-label">2024</h2>
-                    <div class="year-line" aria-hidden="true"></div>
-                </div>
-                <div class="media-grid">
-
-                    <article class="media-card" data-type="game">
-                        <div class="card-image-wrap">
-                            <img
-                                src="https://placehold.co/300x400/102a43/f0f4f8?text=Game+Cover"
-                                alt="Game Title"
-                                loading="lazy"
-                                width="300" height="400"
-                            />
-                            <div class="card-overlay">
-                                <span class="card-title">Game Title</span>
-                                <span class="card-meta">Game · 2024</span>
-                            </div>
-                        </div>
-                        <span class="card-type-badge">Game</span>
-                    </article>
-
-                    <article class="media-card" data-type="book">
-                        <div class="card-image-wrap">
-                            <img
-                                src="https://placehold.co/300x400/486581/f0f4f8?text=Book+Cover"
-                                alt="Book Title"
-                                loading="lazy"
-                                width="300" height="400"
-                            />
-                            <div class="card-overlay">
-                                <span class="card-title">Book Title</span>
-                                <span class="card-meta">Book · 2024</span>
-                            </div>
-                        </div>
-                        <span class="card-type-badge">Book</span>
-                    </article>
-
-                    <article class="media-card" data-type="anime">
-                        <div class="card-image-wrap">
-                            <img
-                                src="https://placehold.co/300x400/627d98/f0f4f8?text=Anime+Cover"
-                                alt="Anime Title"
-                                loading="lazy"
-                                width="300" height="400"
-                            />
-                            <div class="card-overlay">
-                                <span class="card-title">Anime Title</span>
-                                <span class="card-meta">Anime · 2024</span>
-                            </div>
-                        </div>
-                        <span class="card-type-badge">Anime</span>
-                    </article>
-
-                </div>
-            </section>
-
-            <!-- ── 2023 ── -->
-            <section class="year-section reveal" id="year-2023" data-year="2023">
-                <div class="year-header">
-                    <h2 class="year-label">2023</h2>
-                    <div class="year-line" aria-hidden="true"></div>
-                </div>
-                <div class="media-grid">
-
-                    <article class="media-card" data-type="film">
-                        <div class="card-image-wrap">
-                            <img
-                                src="https://placehold.co/300x400/102a43/f0f4f8?text=Film+Cover"
-                                alt="Film Title"
-                                loading="lazy"
-                                width="300" height="400"
-                            />
-                            <div class="card-overlay">
-                                <span class="card-title">Film Title</span>
-                                <span class="card-meta">Film · 2023</span>
-                            </div>
-                        </div>
-                        <span class="card-type-badge">Film</span>
-                    </article>
-
-                    <article class="media-card" data-type="game">
-                        <div class="card-image-wrap">
-                            <img
-                                src="https://placehold.co/300x400/486581/f0f4f8?text=Game+Cover"
-                                alt="Game Title"
-                                loading="lazy"
-                                width="300" height="400"
-                            />
-                            <div class="card-overlay">
-                                <span class="card-title">Game Title</span>
-                                <span class="card-meta">Game · 2023</span>
-                            </div>
-                        </div>
-                        <span class="card-type-badge">Game</span>
-                    </article>
-
-                </div>
-            </section>
-
-            <!-- ── EMPTY STATE (shown when a filter returns no results) ── -->
-            <div id="archive-empty" aria-live="polite" hidden>
-                <span class="empty-icon">◎</span>
-                <p>Nothing here for this filter yet.</p>
-            </div>
-
-        </main>
+    <main id="archive-main" role="main">
+        <div id="archive-empty" aria-live="polite" hidden>
+            <span class="empty-icon">◎</span>
+            <p>Nothing here for this filter yet.</p>
+        </div>
+    </main>
     </div><!-- /#archive-layout -->
 
+    <!-- ============================================================
+        MUSIC PLAYER PLACEHOLDER
+        ──────────────────────────────────────────────────────────
+        TODO: Replace this section with a YouTube-based music player.
+        Suggested approach:
+        • Use the YouTube IFrame API (https://developers.google.com/youtube/iframe_api_reference)
+        • Load a playlist or single track on user interaction
+        • Mount the <iframe> inside #music-player-mount
+        • Recommended libs: youtube-player (npm) or vanilla YT.Player()
+        ──────────────────────────────────────────────────────────
+        ============================================================ -->
+    <section id="music-player-section" aria-label="Music player (coming soon)">
+        <div class="music-player-inner">
+            <div class="music-label">
+                <span class="music-icon">♪</span>
+                <span>LISTENING TO</span>
+            </div>
 
-<!-- ============================================================
-     MUSIC PLAYER PLACEHOLDER
-     ──────────────────────────────────────────────────────────
-     TODO: Replace this section with a YouTube-based music player.
-     Suggested approach:
-       • Use the YouTube IFrame API (https://developers.google.com/youtube/iframe_api_reference)
-       • Load a playlist or single track on user interaction
-       • Mount the <iframe> inside #music-player-mount
-       • Recommended libs: youtube-player (npm) or vanilla YT.Player()
-     ──────────────────────────────────────────────────────────
-     ============================================================ -->
-<section id="music-player-section" aria-label="Music player (coming soon)">
-    <div class="music-player-inner">
-        <div class="music-label">
-            <span class="music-icon">♪</span>
-            <span>LISTENING TO</span>
+            <!-- YouTube player will mount here -->
+            <div id="music-player-mount">
+                <p class="music-placeholder-text">Music player coming soon.</p>
+                <!-- <div id="yt-player"></div> -->
+            </div>
         </div>
-
-        <!-- YouTube player will mount here -->
-        <div id="music-player-mount">
-            <p class="music-placeholder-text">Music player coming soon.</p>
-            <!-- <div id="yt-player"></div> -->
-        </div>
-    </div>
-</section>
-<!-- ── END MUSIC PLAYER PLACEHOLDER ── -->
+    </section>
+    <!-- ── END MUSIC PLAYER PLACEHOLDER ── -->
 
     <footer id="footer">
         <div class="inner">
@@ -330,8 +134,8 @@
     </footer>
 
 <!-- ── JS: existing app.js, then archive module ── -->
-<script src="assets/js/app.js"></script>
-<script src="archive.js"></script>
+<script src="js/app.js"></script>
+<script src="js/archive.js"></script>
 
 </body>
 </html>

@@ -1,9 +1,3 @@
-/* =============================================================
-   archive.css — Archive page styles
-   Assumes global CSS variables from global.css are already loaded.
-   Adds a few archive-specific tokens at the top.
-   ============================================================= */
-
 /* ── Archive-specific color tokens ── */
 :root {
     --ono-turquoise:  #13b89a;   /* Signature turquoise */
@@ -11,8 +5,6 @@
     --ono-teal:       #0d9488;   /* Deeper teal for active states */
     --white:          #ffffff;
     --black:          #0a1628;
-    --font-display:   'Syne', sans-serif;
-    --font-mono:      'Space Mono', monospace;
 
     /* Card */
     --card-radius: 4px;
@@ -144,17 +136,15 @@
     opacity: 0.35;
 }
 
-#year-nav-list li a:hover {
-    color: var(--ono-turquoise);
-    border-left-color: var(--ono-turquoise);
-    opacity: 1;
-    padding-left: 14px;
-}
-
+#year-nav-list li a:hover,
 #year-nav-list li a.year-active {
     color: var(--ono-turquoise);
     border-left-color: var(--ono-turquoise);
     opacity: 1;
+    padding-left: 14px;
+    /* The Frost Effect */
+    background: linear-gradient(90deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+    backdrop-filter: blur(4px); 
 }
 
 /* Filter buttons */
@@ -225,11 +215,15 @@
    ============================================================= */
 #archive-main {
     min-width: 0; /* prevent grid blowout */
+    /* Add this line: Ensures the gallery always takes up at least the height of the screen */
+    min-height: 100vh;
 }
 
-/* Year section */
 .year-section {
     margin-bottom: 4rem;
+
+    /* Add this line! Adjust the px value to be slightly taller than your fixed header */
+    scroll-margin-top: 100px;
 }
 
 .year-header {
@@ -260,7 +254,6 @@
     opacity: 0.3;
 }
 
-/* ── Media Grid ── */
 .media-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
