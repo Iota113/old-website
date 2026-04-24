@@ -1,64 +1,172 @@
-/* 1. SKILLS SECTION */
+/* --- 1. YOTSUGI --- */
+.eye-hero {
+    display: grid;
+    grid-template-rows: 1fr auto; 
+    align-items: center;
+    justify-content: center;
+    background-color: var(--ono-turquoise);
+    position: relative;
+}
+
+#banner.eye-hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+    background-color: var(--ono-turquoise);
+    overflow: hidden;
+    position: relative;
+    margin-bottom: -1.5rem;
+}
+
+.yotsugi-eye-cut {
+    width: 60vw; 
+    max-width: 1000px;
+    height: auto;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    z-index: 1;
+    mask-image: radial-gradient(black 40%, transparent 80%);
+    -webkit-mask-image: radial-gradient(black 40%, transparent 80%);
+    user-select: none;
+    -webkit-user-select: none;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+@media (max-width: 1024px) {
+    /* Reduce the massive vertical gap */
+    #banner.eye-hero {
+        min-height: 40vh;
+        margin-bottom: -5rem;
+    }
+
+    .yotsugi-eye-cut {
+        width: 85vw; /* Make the eyes slightly larger on mobile so they remain impactful */
+    }
+
+    #main .inner {
+        margin-top: 1rem;
+    }
+}
+
+.yotsugi-eye-cut img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Frame the text relative to the eyes */
+.header-content {
+    z-index: 2;
+    text-align: center;
+    position: relative;
+    bottom: 0; 
+    margin-top: -10vh;
+}
+
+.sub-header {
+    background-color: var(--ono-green);
+    color: var(--ono-black);
+    padding: 5px 15px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+
+#typing-text {
+    font-size: 6vw; 
+    white-space: nowrap;
+}
+
+/* 2. SKILLS SECTION*/
 .skills-grid {
     display: grid;
     grid-template-columns: 1fr 1fr; 
     gap: 5rem;
     width: 100%;
-    padding-left: 1rem; 
     margin-top: 2rem;
-    justify-content: flex-start;
-}
-
-@media (max-width: 1024px) {
-    .skills-grid {
-        grid-template-columns: 1fr; 
-        padding-left: 1rem;
-    }
-}
-
-.skill-category {
-    width: 100%;
-    max-width: 400px; 
-    text-align: left;
-}
-
-.skill-category h3 {
-    font-size: 1rem; 
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    color: #6b6767; 
-    border-bottom: 1px solid #eee; 
-    padding-bottom: 1.5rem;
-    display: block;
 }
 
 .icons-row {
     display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    font-size: 2.5rem;
-    justify-content: flex-start; /* Keep icons left-aligned */
+    flex-wrap: wrap; /* Allows icons to wrap to a new line if they run out of space */
+    gap: 30px;
+    margin-top: 2vh;
 }
 
-.icons-row i {
-    /* This is the key: it tells the browser to animate changes over 0.3 seconds */
-    transition: transform 0.3s ease, color 0.3s ease;
-    display: inline-block; /* Ensures transform works correctly on all browsers */
-}
-
-.icons-row i:hover {
-    transform: translateY(-8px); /* Increased slightly for better visual pop */
+.icons-row a {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+    width: 40px; 
+    height: 40px;
 }
 
 .icons-row img {
-    width: 50px;
-    height: 50px;
-    object-fit: contain;
-    transition: transform 0.3s ease, filter 0.3s ease; 
-    display: inline-block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain; /* Prevents stretching and maintains ratio */
+    transition: filter 0.3s ease;
 }
 
-.icons-row img:hover {
-    transform: translateY(-8px);
-    filter: drop-shadow(0 4px 8px var(--accent-muted));
+.icons-row a::after {
+    content: attr(data-name);
+    position: absolute;
+    top: 55px; /* Pushes text below the 50px frame */
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6b6767;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.icons-row a:hover {
+    transform: translateY(-5px);
+}
+
+.icons-row a:hover::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    .skills-grid {
+        grid-template-columns: 1fr; /* Stack categories vertically */
+        gap: 3rem; /* Reduce gap between categories */
+    }
+
+    .icons-row {
+        gap: 20px; /* Tighter spacing between icons on small screens */
+    }
+
+    .icons-row img {
+        width: 35px; /* Smaller icons for mobile */
+    }
+
+    .icons-row a::after {
+        font-size: 0.65rem; /* Slightly smaller text to match */
+    }
+
+    .icons-row a {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .icons-row a::after {
+        top: 40px; /* Adjust for smaller frame */
+        font-size: 0.65rem;
+    }
 }

@@ -25,7 +25,6 @@
     border-left: 4px solid var(--accent); /* Vertical accent line */
     background-color: var(--white);
     margin-top: 2rem;
-    box-shadow: 10px 10px 0px var(--accent-muted); /* Blocky shadow */
     user-select: text;
     -webkit-user-select: text;
 }
@@ -77,6 +76,7 @@
     from { opacity: 0; transform: translateY(30px); }
     to { opacity: 1; transform: translateY(0); }
 }
+
 
 /* --- 2. HEADER & NAVIGATION --- */
 #header {
@@ -184,7 +184,6 @@
         width: 70%;
         height: 100vh;
         background-color: var(--bg-main);
-        border-right: 4px solid var(--accent); 
         border-left: none;
         box-shadow: 10px 0 30px rgba(0,0,0,0.1);
         transition: 0.4s cubic-bezier(0.2, 1, 0.3, 1);
@@ -229,15 +228,50 @@
     padding: 0; /* Override internal padding for footer */
 }
 
-.icons {
+
+#footer .icons {
     display: flex;
+    justify-content: center;
     list-style: none;
-    gap: 1.5rem;
+    padding: 0;
+    gap: 2rem; 
+    margin: 2.5rem 0;
 }
 
-.icons a {
-    text-decoration: none;
-    color: var(--black);
-    font-size: 0.9rem;
-    font-weight: 600;
+#footer .icons svg {
+    display: block;
+    width: 2rem; 
+    height: 2rem;
+    fill: #13b89a; 
+    transition: fill 0.3s ease, transform 0.3s ease;
+}
+
+/* Tablet Scaling */
+@media screen and (max-width: 1024px) {
+    #footer .icons svg {
+        width: 1.75rem; /* ~28px */
+        height: 1.75rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #footer .icons {
+        gap: 1.5rem;
+    }
+    #footer .icons svg {
+        width: 1.5rem; /* ~24px */
+        height: 1.5rem;
+    }
+}
+
+
+#footer .icons a:hover svg {
+    fill: #11b1b1; 
+    transform: translateY(-4px); 
+}
+
+#footer .copyright p {
+    text-align: center;
+    color: #a0a8b4; 
+    font-size: 0.85rem;
 }
